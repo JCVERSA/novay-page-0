@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NoVaY — Tes animés, à ton rythme</title>
+    <meta
+      name="description"
+      content="Télécharge NoVaY pour Android : animés VF et VOSTFR, bibliothèque et lecture hors ligne. APK universel gratuit, compatible Android 7 et plus."
+    />
+    <meta property="og:title" content="NoVaY — Tes animés, à ton rythme" />
+    <meta
+      property="og:description"
+      content="Télécharge NoVaY pour Android : animés VF et VOSTFR, bibliothèque et lecture hors ligne. APK universel gratuit, compatible Android 7 et plus."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/aistudio/novay-monogram-64px-crimson_96093ed0.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#151410" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/assets/aistudio/novay-monogram-64px-crimson_efcc5ecd.svg" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/novay-monogram-64px-crimson_96093ed0.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/novay-monogram-64px-crimson_96093ed0.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('novay-theme');
+          var dark = saved !== 'light';
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          var reduced =
+            (window.matchMedia &&
+              window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+            window.location.search.indexOf('autostart=1') !== -1;
+          document.documentElement.dataset.loader = reduced ? 'done' : 'counting';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.loader = 'counting';
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body id="top">
+    <div
+      class="page-loader"
+      id="page-loader"
+      role="status"
+      aria-live="polite"
+      aria-label="Chargement de NoVaY"
+      data-step="0"
+    >
+      <div class="loader-backdrop" aria-hidden="true">
+        <div class="loader-ambient loader-ambient-1"></div>
+        <div class="loader-ambient loader-ambient-2"></div>
+      </div>
+
+      <div class="loader-reveal-ring" aria-hidden="true"></div>
+
+      <div class="loader-stage">
+        <div class="loader-brand" aria-hidden="true">
+          <svg class="brand-mark" viewBox="0 0 256 256" fill="none">
+            <path class="brand-mark-tile" d="M 72 20 H 184 A 52 52 0 0 1 236 72 V 184 A 52 52 0 0 1 184 236 H 72 A 52 52 0 0 1 20 184 V 72 A 52 52 0 0 1 72 20 Z" />
+            <path class="brand-mark-n" d="M 66 64 H 92 V 176 L 66 191 Z M 104 64 H 126 L 154 128 V 192 H 132 L 104 128 Z M 164 79 L 190 64 V 192 H 164 Z" />
+          </svg>
+          <span>NoVaY<span class="brand-dot">.</span></span>
+        </div>
+
+        <div class="loader-emblem">
+          <svg class="loader-track-svg" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="loader-ring-track" cx="90" cy="90" r="82" />
+            <circle class="loader-ring-progress" id="loader-ring-progress" cx="90" cy="90" r="82" />
+          </svg>
+
+          <svg class="loader-m3-shape-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <path
+              class="loader-m3-shape"
+              id="loader-m3-shape"
+              d="M 188.00 100.00 C 188.00 109.31 175.27 121.10 167.44 127.94 C 159.61 134.77 147.60 134.43 141.01 141.01 C 134.43 147.60 134.77 159.61 127.94 167.44 C 121.10 175.27 109.31 188.00 100.00 188.00 C 90.69 188.00 78.90 175.27 72.06 167.44 C 65.23 159.61 65.57 147.60 58.99 141.01 C 52.40 134.43 40.39 134.77 32.56 127.94 C 24.73 121.10 12.00 109.31 12.00 100.00 C 12.00 90.69 24.73 78.90 32.56 72.06 C 40.39 65.23 52.40 65.57 58.99 58.99 C 65.57 52.40 65.23 40.39 72.06 32.56 C 78.90 24.73 90.69 12.00 100.00 12.00 C 109.31 12.00 121.10 24.73 127.94 32.56 C 134.77 40.39 134.43 52.40 141.01 58.99 C 147.60 65.57 159.61 65.23 167.44 72.06 C 175.27 78.90 188.00 90.69 188.00 100.00 Z"
+            />
+          </svg>
+
+          <div class="loader-count-wrap">
+            <span class="loader-count" id="loader-count">3</span>
+          </div>
+        </div>
+
+        <div class="loader-meta">
+          <div class="loader-steps-bar" aria-hidden="true">
+            <span class="loader-step-dot is-active" data-loader-dot="0"></span>
+            <span class="loader-step-dot" data-loader-dot="1"></span>
+            <span class="loader-step-dot" data-loader-dot="2"></span>
+          </div>
+          <p class="loader-caption" id="loader-caption">À ton rythme</p>
+        </div>
+
+        <button type="button" class="loader-skip" id="loader-skip">
+          Passer l’intro
+        </button>
+      </div>
+    </div>
+
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="nav-bar wrap">
+        <a class="brand" href="#top" aria-label="NoVaY — Accueil">
+          <svg class="brand-mark" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+            <path class="brand-mark-tile" d="M 72 20 H 184 A 52 52 0 0 1 236 72 V 184 A 52 52 0 0 1 184 236 H 72 A 52 52 0 0 1 20 184 V 72 A 52 52 0 0 1 72 20 Z" />
+            <path class="brand-mark-n" d="M 66 64 H 92 V 176 L 66 191 Z M 104 64 H 126 L 154 128 V 192 H 132 L 104 128 Z M 164 79 L 190 64 V 192 H 164 Z" />
+          </svg>
+          <span class="brand-wordmark">NoVaY<span class="brand-dot">.</span></span>
+          <span class="brand-splash" id="brand-splash" title="Cliquer pour changer d’expression">
+            <span class="brand-splash-text" id="brand-splash-text">À ton rythme !</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigation principale">
+          <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+          <a href="#fonctionnalites">L’expérience</a>
+          <a href="#apercu">Aperçu</a>
+          <a href="#installation">Installation</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Passer au thème clair"
+            aria-pressed="true"
+          >
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" /><path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" /><path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+
+          <a
+            class="nav-download"
+            href="https://github.com/jCVERSA/p/releases/latest/download/novay-universal-release.apk"
+          >
+            Télécharger
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Ouvrir le menu de navigation"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="7" y2="7" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="17" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-links">
+          <a href="#fonctionnalites">L’expérience</a>
+          <a href="#apercu">Aperçu interactif</a>
+          <a href="#installation">Installation</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/jCVERSA/p/releases/latest/download/novay-universal-release.apk">
+            Télécharger l’APK Android
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            TES ANIMÉS, PARTOUT AVEC TOI
+          </div>
+          <h1>
+            Un épisode.<br />
+            Puis un autre.<br />
+            <span class="hero-highlight">À ton rythme.</span>
+          </h1>
+          <p class="hero-lead">
+            Le plaisir des animés, sans détour. VF, VOSTFR et lecture hors ligne, réunis dans une seule application Android pensée pour t’accompagner partout.
+          </p>
+          <div class="hero-cta-row">
+            <a
+              class="button"
+              href="https://github.com/jCVERSA/p/releases/latest/download/novay-universal-release.apk"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 15V3" />
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="m7 10 5 5 5-5" />
+              </svg>
+              Télécharger pour Android
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+            <a class="button-secondary" href="#installation">
+              Comment installer
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+          <div class="download-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+              <path d="M12 18h.01" />
+            </svg>
+            <span>Android 7+</span>
+            <span aria-hidden="true">·</span>
+            <span>Gratuit</span>
+            <span aria-hidden="true">·</span>
+            <span>APK universel</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="apercu">
+          <svg class="petal p1" viewBox="0 0 200 200" aria-hidden="true">
+            <path
+              class="m3-petal-path p1-path"
+              d="M 188.00 100.00 C 188.00 111.52 176.89 121.93 164.67 126.79 C 152.46 131.65 141.58 131.96 136.77 136.77 C 131.96 141.58 131.65 152.46 126.79 164.67 C 121.93 176.89 111.52 188.00 100.00 188.00 C 88.48 188.00 78.07 176.89 73.21 164.67 C 68.35 152.46 68.04 141.58 63.23 136.77 C 58.42 131.96 47.54 131.65 35.33 126.79 C 23.11 121.93 12.00 111.52 12.00 100.00 C 12.00 88.48 23.11 78.07 35.33 73.21 C 47.54 68.35 58.42 68.04 63.23 63.23 C 68.04 58.42 68.35 47.54 73.21 35.33 C 78.07 23.11 88.48 12.00 100.00 12.00 C 111.52 12.00 121.93 23.11 126.79 35.33 C 131.65 47.54 131.96 58.42 136.77 63.23 C 141.58 68.04 152.46 68.35 164.67 73.21 C 176.89 78.07 188.00 88.48 188.00 100.00 Z"
+            />
+          </svg>
+          <svg class="petal p2" viewBox="0 0 200 200" aria-hidden="true">
+            <path
+              class="m3-petal-path p2-path"
+              d="M 187.00 100.00 C 187.00 111.39 163.31 117.01 160.05 124.87 C 156.80 132.74 169.57 153.47 161.52 161.52 C 153.47 169.57 132.74 156.80 124.87 160.05 C 117.01 163.31 111.39 187.00 100.00 187.00 C 88.61 187.00 82.99 163.31 75.13 160.05 C 67.26 156.80 46.53 169.57 38.48 161.52 C 30.43 153.47 43.20 132.74 39.95 124.87 C 36.69 117.01 13.00 111.39 13.00 100.00 C 13.00 88.61 36.69 82.99 39.95 75.13 C 43.20 67.26 30.43 46.53 38.48 38.48 C 46.53 30.43 67.26 43.20 75.13 39.95 C 82.99 36.69 88.61 13.00 100.00 13.00 C 111.39 13.00 117.01 36.69 124.87 39.95 C 132.74 43.20 153.47 30.43 161.52 38.48 C 169.57 46.53 156.80 67.26 160.05 75.13 C 163.31 82.99 187.00 88.61 187.00 100.00 Z"
+            />
+          </svg>
+          <svg class="petal p3" viewBox="0 0 200 200" aria-hidden="true">
+            <path
+              class="m3-petal-path p3-path"
+              d="M 184.00 100.00 C 185.05 111.00 180.69 122.17 173.38 130.39 C 166.06 138.62 156.35 143.85 147.74 147.74 C 139.13 151.63 131.69 154.71 124.39 158.89 C 117.09 163.06 109.42 168.33 100.00 172.00 C 90.58 175.67 79.40 177.19 69.29 174.15 C 59.17 171.11 50.64 163.52 45.92 154.08 C 41.19 144.65 40.23 133.91 40.34 124.71 C 40.44 115.52 41.05 107.85 40.00 100.00 C 38.95 92.15 36.30 83.57 35.11 73.12 C 33.92 62.68 34.80 50.44 40.26 40.26 C 45.72 30.08 55.76 22.58 67.12 20.62 C 78.49 18.67 90.58 22.24 100.00 28.00 C 109.42 33.76 116.18 41.08 122.23 46.34 C 128.28 51.60 134.22 54.76 142.08 57.92 C 149.95 61.07 159.75 64.80 168.15 71.77 C 176.55 78.74 182.95 89.00 184.00 100.00 Z"
+            />
+          </svg>
+          <div class="orbit" aria-hidden="true"></div>
+
+          <div class="floating-label" aria-hidden="true">
+            <span>Le prochain épisode ?</span>
+            <strong>Il vient avec toi.</strong>
+            <svg width="68" height="42" viewBox="0 0 70 43">
+              <path
+                d="M2 4 Q55 -4 59 33 M49 25 L59 35 L68 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <div class="phone-stage">
+            <div class="phone-depth-glow" aria-hidden="true"></div>
+            <div class="phone" id="interactive-phone" data-accent="noir_crimson" role="region" aria-label="Aperçu interactif de l'application NoVaY">
+              <div class="phone-glare" aria-hidden="true"></div>
+              <div class="camera" aria-hidden="true"></div>
+              <div class="phone-status" aria-hidden="true">
+                <span class="phone-status-left">
+                  <span id="phone-status-time">--:--</span>
+                  <span class="phone-status-notif" title="NoVaY actif">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M5 4h3.5l7 11.5V4H19v16h-3.5l-7-11.5V20H5V4Z" />
+                    </svg>
+                  </span>
+                </span>
+                <span id="phone-status-device">Connexion…</span>
+              </div>
+
+              <!-- Push Overlay: Show Detail (Fiche Animé) -->
+              <div class="phone-show-overlay" id="phone-show-overlay" hidden></div>
+
+              <!-- Floating Toast Host -->
+              <div class="phone-toast-host" id="phone-toast-host" aria-live="polite"></div>
+
+              <!-- Screen 1: Library (Bibliothèque) -->
+              <div class="phone-screen" data-phone-screen="library">
+                <div class="novay-appbar">
+                  <div class="novay-appbar-title-wrap">
+                    <svg class="novay-brand-seal" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                      <path class="brand-mark-tile" d="M 72 20 H 184 A 52 52 0 0 1 236 72 V 184 A 52 52 0 0 1 184 236 H 72 A 52 52 0 0 1 20 184 V 72 A 52 52 0 0 1 72 20 Z" />
+                      <path class="brand-mark-n" d="M 66 64 H 92 V 176 L 66 191 Z M 104 64 H 126 L 154 128 V 192 H 132 L 104 128 Z M 164 79 L 190 64 V 192 H 164 Z" />
+                    </svg>
+                    <span class="novay-appbar-title">Bibliothèque</span>
+                    <span class="novay-count-pill" id="library-count-pill">3</span>
+                  </div>
+                  <div class="novay-appbar-actions">
+                    <button type="button" class="novay-icon-btn" data-jump-tab="browse" aria-label="Rechercher dans le catalogue">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m21 21-4.34-4.34" />
+                        <circle cx="11" cy="11" r="8" />
+                      </svg>
+                    </button>
+                    <button type="button" class="novay-icon-btn" id="library-display-btn" aria-label="Affichage et tri">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="21" x2="14" y1="4" y2="4" />
+                        <line x1="10" x2="3" y1="4" y2="4" />
+                        <line x1="21" x2="12" y1="12" y2="12" />
+                        <line x1="8" x2="3" y1="12" y2="12" />
+                        <line x1="21" x2="16" y1="20" y2="20" />
+                        <line x1="12" x2="3" y1="20" y2="20" />
+                        <line x1="14" x2="14" y1="2" y2="6" />
+                        <line x1="8" x2="8" y1="10" y2="14" />
+                        <line x1="16" x2="16" y1="18" y2="22" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="novay-chip-row" role="group" aria-label="Filtrer la bibliothèque">
+                  <button type="button" class="novay-chip" data-lib-filter="all" aria-pressed="true">Tous</button>
+                  <button type="button" class="novay-chip" data-lib-filter="VF" aria-pressed="false">VF</button>
+                  <button type="button" class="novay-chip" data-lib-filter="VOSTFR" aria-pressed="false">VOSTFR</button>
+                  <button type="button" class="novay-chip" data-lib-filter="offline" aria-pressed="false">Hors-ligne</button>
+                </div>
+
+                <div class="phone-scroll-body" id="phone-library-body"></div>
+              </div>
+
+              <!-- Screen 2: Updates (Nouveautés) -->
+              <div class="phone-screen" data-phone-screen="updates" hidden>
+                <div class="novay-appbar">
+                  <div class="novay-appbar-title-wrap">
+                    <span class="novay-appbar-title">Nouveautés</span>
+                    <span class="novay-count-pill is-amber" id="updates-count-pill">3</span>
+                  </div>
+                  <div class="novay-appbar-actions">
+                    <button type="button" class="novay-icon-btn" id="updates-refresh-btn" aria-label="Vérifier les nouveaux épisodes">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                        <path d="M16 16h5v5" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="oneui-ptr-indicator" id="updates-ptr-indicator" aria-hidden="true">
+                  <span class="oneui-ptr-ring"></span>
+                </div>
+                <div class="phone-scroll-body" id="phone-updates-list"></div>
+              </div>
+
+              <!-- Screen 3: History (Historique) -->
+              <div class="phone-screen" data-phone-screen="history" hidden>
+                <div class="novay-appbar">
+                  <div class="novay-appbar-title-wrap">
+                    <span class="novay-appbar-title">Historique</span>
+                    <span class="novay-count-pill" id="history-count-pill">3</span>
+                  </div>
+                  <div class="novay-appbar-actions">
+                    <button type="button" class="novay-icon-btn" id="history-clear-btn" aria-label="Effacer l'historique">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 6h18" />
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="phone-scroll-body" id="phone-history-list"></div>
+              </div>
+
+              <!-- Aniyomi Icon-Only Frosted-Glass Bottom Dock (5 morphing tabs) -->
+              <div class="phone-nav aniyomi-dock" role="tablist" aria-label="Navigation de l'application NoVaY" style="--dock-index: 0;">
+                <span class="dock-capsule" aria-hidden="true"></span>
+
+                <button
+                  type="button"
+                  class="phone-nav-btn"
+                  role="tab"
+                  data-phone-tab="library"
+                  aria-label="Bibliothèque"
+                  aria-selected="true"
+                >
+                  <span class="morph-icon morph-library" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <rect class="morph-book b1" x="3.4" y="4.2" width="4.4" height="15.8" rx="1.6" />
+                      <rect class="morph-book b2" x="9.4" y="4.2" width="4.4" height="15.8" rx="1.6" />
+                      <rect class="morph-book b3" x="15.4" y="4.8" width="4.4" height="15.2" rx="1.6" />
+                    </svg>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="phone-nav-btn"
+                  role="tab"
+                  data-phone-tab="updates"
+                  aria-label="Nouveautés"
+                  aria-selected="false"
+                >
+                  <span class="morph-icon morph-updates" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <g class="morph-star-burst">
+                        <path
+                          class="morph-star-path"
+                          d="M12 2.8 L14.6 5.7 L18.5 5.5 L18.3 9.4 L21.2 12 L18.3 14.6 L18.5 18.5 L14.6 18.3 L12 21.2 L9.4 18.3 L5.5 18.5 L5.7 14.6 L2.8 12 L5.7 9.4 L5.5 5.5 L9.4 5.7 Z"
+                        />
+                      </g>
+                      <line class="morph-star-core" x1="12" y1="8.6" x2="12" y2="12.7" stroke-linecap="round" />
+                      <circle class="morph-star-core-dot" cx="12" cy="15.5" r="1.15" />
+                    </svg>
+                    <span class="dock-badge" id="dock-updates-badge">3</span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="phone-nav-btn"
+                  role="tab"
+                  data-phone-tab="history"
+                  aria-label="Historique"
+                  aria-selected="false"
+                >
+                  <span class="morph-icon morph-history" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <circle class="morph-history-fill" cx="12" cy="12" r="8.6" />
+                      <path class="morph-history-arc" d="M 4.8 7.5 A 8.6 8.6 0 1 1 6.3 18.4" stroke-linecap="round" />
+                      <path class="morph-history-arrow" d="M 4.6 7.6 L 7.6 5.9 M 4.6 7.6 L 5.1 11.1" stroke-linecap="round" stroke-linejoin="round" />
+                      <line class="morph-history-hour" x1="12" y1="12" x2="15.2" y2="14" stroke-linecap="round" />
+                      <line class="morph-history-hand" x1="12" y1="12" x2="12" y2="7.2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="phone-nav-btn"
+                  role="tab"
+                  data-phone-tab="browse"
+                  aria-label="Explorer"
+                  aria-selected="false"
+                >
+                  <span class="morph-icon morph-browse" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <circle class="morph-browse-ring" cx="12" cy="12" r="8.8" />
+                      <polygon class="morph-browse-needle" points="12,6.5 14.3,12 12,17.5 9.7,12" />
+                    </svg>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="phone-nav-btn"
+                  role="tab"
+                  data-phone-tab="more"
+                  aria-label="Plus"
+                  aria-selected="false"
+                >
+                  <span class="morph-icon morph-more" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                      <rect class="morph-dot d0" x="3.7" y="9.8" width="4.4" height="4.4" rx="2.2" />
+                      <rect class="morph-dot d1" x="9.8" y="9.8" width="4.4" height="4.4" rx="2.2" />
+                      <rect class="morph-dot d2" x="15.9" y="9.8" width="4.4" height="4.4" rx="2.2" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+              <!-- Screen 4: Browse (Explorer) -->
+              <div class="phone-screen" data-phone-screen="browse" hidden>
+                <div class="novay-appbar">
+                  <div class="novay-appbar-title-wrap">
+                    <svg class="novay-brand-seal" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                      <path class="brand-mark-tile" d="M 72 20 H 184 A 52 52 0 0 1 236 72 V 184 A 52 52 0 0 1 184 236 H 72 A 52 52 0 0 1 20 184 V 72 A 52 52 0 0 1 72 20 Z" />
+                      <path class="brand-mark-n" d="M 66 64 H 92 V 176 L 66 191 Z M 104 64 H 126 L 154 128 V 192 H 132 L 104 128 Z M 164 79 L 190 64 V 192 H 164 Z" />
+                    </svg>
+                    <span class="novay-appbar-title">Explorer</span>
+                  </div>
+                </div>
+
+                <div class="novay-search-wrap">
+                  <svg class="novay-search-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m21 21-4.34-4.34" />
+                    <circle cx="11" cy="11" r="8" />
+                  </svg>
+                  <input
+                    type="search"
+                    class="novay-search-input"
+                    id="phone-browse-search"
+                    placeholder="Rechercher un animé..."
+                    aria-label="Rechercher un animé dans le catalogue"
+                  />
+                </div>
+
+                <div class="novay-chip-row" role="group" aria-label="Filtrer par langue ou genre">
+                  <button type="button" class="novay-chip" data-lang-filter="all" aria-pressed="true">Tous</button>
+                  <button type="button" class="novay-chip" data-lang-filter="VF" aria-pressed="false">VF</button>
+                  <button type="button" class="novay-chip" data-lang-filter="VOSTFR" aria-pressed="false">VOSTFR</button>
+                  <button type="button" class="novay-chip" data-genre-chip="aventure" aria-pressed="false">Aventure</button>
+                  <button type="button" class="novay-chip" data-genre-chip="fantastique" aria-pressed="false">Fantastique</button>
+                </div>
+
+                <div class="phone-scroll-body" id="phone-browse-body"></div>
+              </div>
+
+              <!-- Screen 5: More (Plus) -->
+              <div class="phone-screen" data-phone-screen="more" hidden>
+                <div class="novay-appbar">
+                  <div class="novay-appbar-title-wrap">
+                    <span class="novay-appbar-title">Plus</span>
+                  </div>
+                </div>
+                <div class="phone-scroll-body" id="phone-more-body"></div>
+              </div>
+
+              <!-- Library Display & Sort ModalBottomSheet -->
+              <div class="phone-sheet-backdrop" id="phone-sheet-backdrop" hidden></div>
+              <div
+                class="phone-sheet"
+                id="phone-sheet"
+                role="dialog"
+                aria-modal="false"
+                aria-labelledby="phone-sheet-title"
+                hidden
+              >
+                <div class="phone-sheet-handle" aria-hidden="true"></div>
+                <div class="phone-sheet-head">
+                  <div>
+                    <span class="phone-sheet-kicker">AFFICHAGE &amp; TRI</span>
+                    <h3 class="phone-sheet-title" id="phone-sheet-title">Bibliothèque</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="phone-sheet-close"
+                    id="phone-sheet-close"
+                    aria-label="Fermer les options d'affichage"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  </button>
+                </div>
+                <div id="phone-display-sheet-body"></div>
+              </div>
+            </div>
+          </div>
+
+          <span class="preview-note">Aperçu interactif de l’expérience NoVaY — clique pour explorer</span>
+          <svg class="little-star" width="56" height="56" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <path
+              class="little-star-badge"
+              d="M 190.00 100.00 C 190.00 107.85 165.24 111.52 163.75 117.08 C 162.26 122.65 181.87 138.20 177.94 145.00 C 174.02 151.80 150.74 142.60 146.67 146.67 C 142.60 150.74 151.80 174.02 145.00 177.94 C 138.20 181.87 122.65 162.26 117.08 163.75 C 111.52 165.24 107.85 190.00 100.00 190.00 C 92.15 190.00 88.48 165.24 82.92 163.75 C 77.35 162.26 61.80 181.87 55.00 177.94 C 48.20 174.02 57.40 150.74 53.33 146.67 C 49.26 142.60 25.98 151.80 22.06 145.00 C 18.13 138.20 37.74 122.65 36.25 117.08 C 34.76 111.52 10.00 107.85 10.00 100.00 C 10.00 92.15 34.76 88.48 36.25 82.92 C 37.74 77.35 18.13 61.80 22.06 55.00 C 25.98 48.20 49.26 57.40 53.33 53.33 C 57.40 49.26 48.20 25.98 55.00 22.06 C 61.80 18.13 77.35 37.74 82.92 36.25 C 88.48 34.76 92.15 10.00 100.00 10.00 C 107.85 10.00 111.52 34.76 117.08 36.25 C 122.65 37.74 138.20 18.13 145.00 22.06 C 151.80 25.98 142.60 49.26 146.67 53.33 C 150.74 57.40 174.02 48.20 177.94 55.00 C 181.87 61.80 162.26 77.35 163.75 82.92 C 165.24 88.48 190.00 92.15 190.00 100.00 Z"
+            />
+            <circle cx="100" cy="100" r="14" class="little-star-core" />
+          </svg>
+        </div>
+      </section>
+
+      <section class="promise reveal" aria-labelledby="promise-heading">
+        <svg class="promise-m3-emblem" viewBox="0 0 200 200" aria-hidden="true">
+          <path
+            class="promise-m3-path"
+            d="M 188.00 100.00 C 188.00 109.31 175.27 121.10 167.44 127.94 C 159.61 134.77 147.60 134.43 141.01 141.01 C 134.43 147.60 134.77 159.61 127.94 167.44 C 121.10 175.27 109.31 188.00 100.00 188.00 C 90.69 188.00 78.90 175.27 72.06 167.44 C 65.23 159.61 65.57 147.60 58.99 141.01 C 52.40 134.43 40.39 134.77 32.56 127.94 C 24.73 121.10 12.00 109.31 12.00 100.00 C 12.00 90.69 24.73 78.90 32.56 72.06 C 40.39 65.23 52.40 65.57 58.99 58.99 C 65.57 52.40 65.23 40.39 72.06 32.56 C 78.90 24.73 90.69 12.00 100.00 12.00 C 109.31 12.00 121.10 24.73 127.94 32.56 C 134.77 40.39 134.43 52.40 141.01 58.99 C 147.60 65.57 159.61 65.23 167.44 72.06 C 175.27 78.90 188.00 90.69 188.00 100.00 Z"
+          />
+        </svg>
+        <div class="promise-top" id="promise-heading">PAS BESOIN DE COMPLIQUER LES CHOSES.</div>
+        <div class="promise-items">
+          <div class="promise-item">
+            <span class="promise-num" aria-hidden="true">1.</span>
+            <h2>Choisis<br />ton animé.</h2>
+          </div>
+          <div class="promise-item">
+            <span class="promise-num" aria-hidden="true">2.</span>
+            <h2>Emporte<br />l’histoire.</h2>
+          </div>
+        </div>
+        <p class="promise-foot">Une appli. Tes épisodes. Et la liberté de regarder à ta façon.</p>
+      </section>
+
+      <section id="fonctionnalites" class="features wrap">
+        <div class="features-head reveal">
+          <span class="section-label">UNE EXPÉRIENCE QUI TE SUIT</span>
+        </div>
+
+        <div class="feature-list">
+          <article class="feature f0 reveal">
+            <div class="feature-copy">
+              <span class="feature-num">01.</span>
+              <h2>Tes animés.<br />Ta langue.</h2>
+              <p>
+                Retrouve tes animés en VF ou en VOSTFR. Explore le catalogue, choisis ta saison et plonge dans le prochain épisode.
+              </p>
+              <div class="feature-control">
+                <div class="segmented" role="group" aria-label="Choisir la langue d'aperçu">
+                  <span class="segmented-indicator" aria-hidden="true"></span>
+                  <button type="button" class="segmented-btn" data-feature-lang="VF" aria-pressed="true">VF</button>
+                  <button type="button" class="segmented-btn" data-feature-lang="VOSTFR" aria-pressed="false">VOSTFR</button>
+                </div>
+                <span class="feature-control-note" id="feature-lang-note">Piste audio française sélectionnée</span>
+              </div>
+            </div>
+
+            <div class="feature-illustration">
+              <div class="illustration-disc">
+                <svg class="morph-backdrop" viewBox="0 0 200 200" aria-hidden="true">
+                  <path
+                    class="morph-path"
+                    d="M 188.00 100.00 C 188.00 109.31 175.27 121.10 167.44 127.94 C 159.61 134.77 147.60 134.43 141.01 141.01 C 134.43 147.60 134.77 159.61 127.94 167.44 C 121.10 175.27 109.31 188.00 100.00 188.00 C 90.69 188.00 78.90 175.27 72.06 167.44 C 65.23 159.61 65.57 147.60 58.99 141.01 C 52.40 134.43 40.39 134.77 32.56 127.94 C 24.73 121.10 12.00 109.31 12.00 100.00 C 12.00 90.69 24.73 78.90 32.56 72.06 C 40.39 65.23 52.40 65.57 58.99 58.99 C 65.57 52.40 65.23 40.39 72.06 32.56 C 78.90 24.73 90.69 12.00 100.00 12.00 C 109.31 12.00 121.10 24.73 127.94 32.56 C 134.77 40.39 134.43 52.40 141.01 58.99 C 147.60 65.57 159.61 65.23 167.44 72.06 C 175.27 78.90 188.00 90.69 188.00 100.00 Z"
+                  />
+                </svg>
+                <svg class="illustration-icon" width="92" height="92" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path data-morph-stroke="0" pathLength="1" fill="currentColor" fill-opacity="0.09" d="M11 18 L16 13 L34 13 L39 18 L39 30 L34 35 L21 35 L15 41 L15 35 L11 31 Z" />
+                  <path data-morph-stroke="1" pathLength="1" d="M18 25 L21 21 L24 28 L28 19 L31 26 L33 23" />
+                  <path data-morph-stroke="2" pathLength="1" d="M26 35 A5 5 0 0 1 31 30 L48 30 A5 5 0 0 1 53 35 L53 45 A5 5 0 0 1 48 50 L31 50 A5 5 0 0 1 26 45 Z" />
+                  <path data-morph-stroke="3" pathLength="1" d="M32 37 L47 37" />
+                  <path data-morph-stroke="4" pathLength="1" d="M32 43 L42 43" />
+                </svg>
+                <svg class="small-spark" width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M24 4v40M4 24h40M10 10l28 28M38 10L10 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="illustration-tag">VF &amp; VOSTFR</span>
+            </div>
+          </article>
+
+          <article class="feature is-reversed f1 reveal">
+            <div class="feature-copy">
+              <span class="feature-num">02.</span>
+              <h2>Moins de réseau.<br />Plus d’épisodes.</h2>
+              <p>
+                Télécharge tes épisodes dans la qualité de ton choix. Dans le train, en voyage ou sans connexion : la suite reste avec toi.
+              </p>
+              <div class="feature-control">
+                <div class="segmented" role="group" aria-label="Choisir la qualité vidéo">
+                  <span class="segmented-indicator" aria-hidden="true"></span>
+                  <button type="button" class="segmented-btn" data-quality-opt="1080p" aria-pressed="false">1080p</button>
+                  <button type="button" class="segmented-btn" data-quality-opt="720p" aria-pressed="true">720p</button>
+                  <button type="button" class="segmented-btn" data-quality-opt="480p" aria-pressed="false">480p</button>
+                </div>
+                <span class="feature-control-note" id="feature-quality-note">HD · Équilibre idéal entre netteté et espace</span>
+              </div>
+            </div>
+
+            <div class="feature-illustration">
+              <div class="illustration-disc">
+                <svg class="morph-backdrop" viewBox="0 0 200 200" aria-hidden="true">
+                  <path
+                    class="morph-path"
+                    d="M 188.00 100.00 C 188.00 109.31 175.27 121.10 167.44 127.94 C 159.61 134.77 147.60 134.43 141.01 141.01 C 134.43 147.60 134.77 159.61 127.94 167.44 C 121.10 175.27 109.31 188.00 100.00 188.00 C 90.69 188.00 78.90 175.27 72.06 167.44 C 65.23 159.61 65.57 147.60 58.99 141.01 C 52.40 134.43 40.39 134.77 32.56 127.94 C 24.73 121.10 12.00 109.31 12.00 100.00 C 12.00 90.69 24.73 78.90 32.56 72.06 C 40.39 65.23 52.40 65.57 58.99 58.99 C 65.57 52.40 65.23 40.39 72.06 32.56 C 78.90 24.73 90.69 12.00 100.00 12.00 C 109.31 12.00 121.10 24.73 127.94 32.56 C 134.77 40.39 134.43 52.40 141.01 58.99 C 147.60 65.57 159.61 65.23 167.44 72.06 C 175.27 78.90 188.00 90.69 188.00 100.00 Z"
+                  />
+                </svg>
+                <svg class="illustration-icon" width="92" height="92" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path data-morph-stroke="0" pathLength="1" fill="currentColor" fill-opacity="0.09" d="M13 24 A7 7 0 0 1 20 17 L44 17 A7 7 0 0 1 51 24 L51 44 A7 7 0 0 1 44 51 L20 51 A7 7 0 0 1 13 44 Z" />
+                  <path data-morph-stroke="1" pathLength="1" d="M25 14 A3 3 0 0 1 28 11 L36 11 A3 3 0 0 1 39 14 L39 17 L25 17 Z" />
+                  <path data-morph-stroke="2" pathLength="1" d="M32 24 L32 39" />
+                  <path data-morph-stroke="3" pathLength="1" d="M25.5 33.5 L32 40 L38.5 33.5" />
+                  <path data-morph-stroke="4" pathLength="1" d="M23 45 L41 45" />
+                </svg>
+                <svg class="small-spark" width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M24 4v40M4 24h40M10 10l28 28M38 10L10 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="illustration-tag">LECTURE HORS LIGNE</span>
+            </div>
+          </article>
+
+          <article class="feature f2 reveal">
+            <div class="feature-copy">
+              <span class="feature-num">03.</span>
+              <h2>Reprends là<br />où tu en étais.</h2>
+              <p>
+                Ta bibliothèque, tes favoris et ton historique au même endroit. Retrouve ta progression et continue sans chercher.
+              </p>
+              <div class="resume-widget" id="resume-widget">
+                <button
+                  type="button"
+                  class="resume-play-btn"
+                  id="resume-play-btn"
+                  aria-pressed="false"
+                  aria-label="Reprendre la lecture"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 4l14 8-14 8z" />
+                  </svg>
+                </button>
+                <div class="resume-meta">
+                  <div class="resume-title">
+                    <span class="resume-title-label">
+                      <span>Épisode 14</span>
+                      <span class="resume-eq" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </span>
+                    </span>
+                    <span class="resume-time" id="resume-time">18:42 / 23:50</span>
+                  </div>
+                  <div class="resume-bar">
+                    <div class="resume-bar-fill" id="resume-bar-fill"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="feature-illustration">
+              <div class="illustration-disc">
+                <svg class="morph-backdrop" viewBox="0 0 200 200" aria-hidden="true">
+                  <path
+                    class="morph-path"
+                    d="M 188.00 100.00 C 188.00 109.31 175.27 121.10 167.44 127.94 C 159.61 134.77 147.60 134.43 141.01 141.01 C 134.43 147.60 134.77 159.61 127.94 167.44 C 121.10 175.27 109.31 188.00 100.00 188.00 C 90.69 188.00 78.90 175.27 72.06 167.44 C 65.23 159.61 65.57 147.60 58.99 141.01 C 52.40 134.43 40.39 134.77 32.56 127.94 C 24.73 121.10 12.00 109.31 12.00 100.00 C 12.00 90.69 24.73 78.90 32.56 72.06 C 40.39 65.23 52.40 65.57 58.99 58.99 C 65.57 52.40 65.23 40.39 72.06 32.56 C 78.90 24.73 90.69 12.00 100.00 12.00 C 109.31 12.00 121.10 24.73 127.94 32.56 C 134.77 40.39 134.43 52.40 141.01 58.99 C 147.60 65.57 159.61 65.23 167.44 72.06 C 175.27 78.90 188.00 90.69 188.00 100.00 Z"
+                  />
+                </svg>
+                <svg class="illustration-icon" width="92" height="92" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path data-morph-stroke="0" pathLength="1" fill="currentColor" fill-opacity="0.09" d="M16 11 L42 11 L42 52 L29 43 L16 52 Z" />
+                  <path data-morph-stroke="1" pathLength="1" d="M29 19.5 A9.5 9.5 0 1 1 19.8 31.5" />
+                  <path data-morph-stroke="2" pathLength="1" d="M26.5 24.5 L34.5 29 L26.5 33.5 Z" />
+                  <path data-morph-stroke="3" pathLength="1" d="M48 16 L52 12" />
+                  <path data-morph-stroke="4" pathLength="1" d="M49 26 L54 26" />
+                </svg>
+                <svg class="small-spark" width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M24 4v40M4 24h40M10 10l28 28M38 10L10 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="illustration-tag">TON ESPACE, TON RYTHME</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="installation" class="installation wrap reveal">
+        <span class="section-label">QUELQUES SECONDES, ET C’EST PARTI</span>
+        <div class="section-heading">
+          <h2>La suite commence<br />sur ton téléphone.</h2>
+          <p>Pas de détour par un store. Installe directement NoVaY sur Android en trois étapes simples.</p>
+        </div>
+
+        <div class="steps-toolbar">
+          <span>Coche les étapes au fur et à mesure de ton installation</span>
+          <span class="steps-progress-text" id="steps-progress">0/3 étapes validées</span>
+        </div>
+        <div class="steps-progress-track" aria-hidden="true">
+          <div class="steps-progress-fill" id="steps-progress-fill"></div>
+        </div>
+
+        <div class="steps">
+          <button type="button" class="step-card" data-step="1" aria-pressed="false">
+            <span class="step-top">
+              <span>01</span>
+              <span class="step-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+            </span>
+            <h3>Télécharge l’APK</h3>
+            <p>Récupère le fichier depuis la version officielle publiée sur GitHub.</p>
+            <span class="step-hint">Fichier universel (32 &amp; 64 bits)</span>
+          </button>
+
+          <button type="button" class="step-card" data-step="2" aria-pressed="false">
+            <span class="step-top">
+              <span>02</span>
+              <span class="step-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+            </span>
+            <h3>Autorise l’installation</h3>
+            <p>Si Android le demande, autorise ton navigateur à installer cette application.</p>
+            <span class="step-hint">Paramètres &gt; Sources inconnues</span>
+          </button>
+
+          <button type="button" class="step-card" data-step="3" aria-pressed="false">
+            <span class="step-top">
+              <span>03</span>
+              <span class="step-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+            </span>
+            <h3>Ouvre NoVaY</h3>
+            <p>Installe l’APK, ouvre l’appli et explore le catalogue à ton rythme.</p>
+            <span class="step-hint">Aucun compte obligatoire</span>
+          </button>
+        </div>
+
+        <div class="steps-complete-banner" id="steps-complete-banner" hidden>
+          <div class="steps-complete-copy">
+            <span class="steps-complete-badge" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+            <div>
+              <strong>Tout est prêt !</strong>
+              <p>Tu as validé les 3 étapes — lance ton premier épisode sur Android.</p>
+            </div>
+          </div>
+          <a
+            class="button yellow steps-complete-cta"
+            href="https://github.com/jCVERSA/p/releases/latest/download/novay-universal-release.apk"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15V3" />
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+            Télécharger l’APK
+          </a>
+        </div>
+
+        <div class="safety-row">
+          <p>N’installe que l’APK provenant du dépôt officiel. Tu peux retirer l’autorisation d’installation après usage.</p>
+          <a class="safety-link" href="https://github.com/JCVERSA/p/releases" target="_blank" rel="noreferrer">
+            Voir les versions sur GitHub
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="faq" class="faq wrap reveal">
+        <div class="faq-heading">
+          <span class="section-label">BON À SAVOIR</span>
+          <h2>Une question<br />avant de lancer ?</h2>
+          <p>Tout ce qu’il faut savoir sur la compatibilité, la lecture hors ligne et les mises à jour de NoVaY.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open" data-faq-index="0">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-0" id="faq-btn-0">
+              <span>NoVaY est-elle gratuite ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-0" role="region" aria-labelledby="faq-btn-0">
+              <div class="faq-panel-inner">
+                <p>Oui. Le téléchargement et l’utilisation de l’application sont entièrement gratuits.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-index="1">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+              <span>Mon téléphone est-il compatible ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel-inner">
+                <p>NoVaY est compatible avec Android 7 et versions ultérieures. L’APK universel inclut les architectures 32 et 64 bits.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-index="2">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+              <span>Puis-je regarder sans connexion ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p>Oui, après avoir téléchargé tes épisodes depuis l’application dans la qualité de ton choix. Le catalogue et les contenus non téléchargés nécessitent une connexion.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-faq-index="3">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+              <span>Comment mettre l’application à jour ?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p>Télécharge la dernière version depuis cette page ou le dépôt GitHub officiel, puis installe-la par-dessus la version existante sans perdre ta bibliothèque.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="last reveal">
+        <div class="ocean-bg" aria-hidden="true">
+          <div class="ocean-aura ocean-aura-1"></div>
+          <div class="ocean-aura ocean-aura-2"></div>
+          <svg class="ocean-m3-buoy buoy-left" viewBox="0 0 200 200">
+            <path d="M 184.00 100.00 C 185.05 111.00 180.69 122.17 173.38 130.39 C 166.06 138.62 156.35 143.85 147.74 147.74 C 139.13 151.63 131.69 154.71 124.39 158.89 C 117.09 163.06 109.42 168.33 100.00 172.00 C 90.58 175.67 79.40 177.19 69.29 174.15 C 59.17 171.11 50.64 163.52 45.92 154.08 C 41.19 144.65 40.23 133.91 40.34 124.71 C 40.44 115.52 41.05 107.85 40.00 100.00 C 38.95 92.15 36.30 83.57 35.11 73.12 C 33.92 62.68 34.80 50.44 40.26 40.26 C 45.72 30.08 55.76 22.58 67.12 20.62 C 78.49 18.67 90.58 22.24 100.00 28.00 C 109.42 33.76 116.18 41.08 122.23 46.34 C 128.28 51.60 134.22 54.76 142.08 57.92 C 149.95 61.07 159.75 64.80 168.15 71.77 C 176.55 78.74 182.95 89.00 184.00 100.00 Z" />
+          </svg>
+          <svg class="ocean-m3-buoy buoy-right" viewBox="0 0 200 200">
+            <path d="M 187.00 100.00 C 187.00 111.39 163.31 117.01 160.05 124.87 C 156.80 132.74 169.57 153.47 161.52 161.52 C 153.47 169.57 132.74 156.80 124.87 160.05 C 117.01 163.31 111.39 187.00 100.00 187.00 C 88.61 187.00 82.99 163.31 75.13 160.05 C 67.26 156.80 46.53 169.57 38.48 161.52 C 30.43 153.47 43.20 132.74 39.95 124.87 C 36.69 117.01 13.00 111.39 13.00 100.00 C 13.00 88.61 36.69 82.99 39.95 75.13 C 43.20 67.26 30.43 46.53 38.48 38.48 C 46.53 30.43 67.26 43.20 75.13 39.95 C 82.99 36.69 88.61 13.00 100.00 13.00 C 111.39 13.00 117.01 36.69 124.87 39.95 C 132.74 43.20 153.47 30.43 161.52 38.48 C 169.57 46.53 156.80 67.26 160.05 75.13 C 163.31 82.99 187.00 88.61 187.00 100.00 Z" />
+          </svg>
+          <div class="ocean-layer ocean-layer-far">
+            <svg viewBox="0 0 2400 320" preserveAspectRatio="none">
+              <path
+                class="ocean-wave-far"
+                d="M 0 163.74 C 33.33 166.80 66.67 166.78 100.00 166.04 C 133.33 165.30 166.67 164.18 200.00 163.91 C 233.33 163.63 266.67 164.03 300.00 163.84 C 333.33 163.65 366.67 162.65 400.00 160.77 C 433.33 158.88 466.67 156.31 500.00 154.30 C 533.33 152.28 566.67 150.98 600.00 149.60 C 633.33 148.22 666.67 146.47 700.00 142.80 C 733.33 139.14 766.67 133.40 800.00 127.59 C 833.33 121.79 866.67 116.31 900.00 114.82 C 933.33 113.32 966.67 116.10 1000.00 122.39 C 1033.33 128.68 1066.67 138.11 1100.00 146.21 C 1133.33 154.30 1166.67 160.69 1200.00 163.74 C 1233.33 166.80 1266.67 166.78 1300.00 166.04 C 1333.33 165.30 1366.67 164.18 1400.00 163.91 C 1433.33 163.63 1466.67 164.03 1500.00 163.84 C 1533.33 163.65 1566.67 162.65 1600.00 160.77 C 1633.33 158.88 1666.67 156.31 1700.00 154.30 C 1733.33 152.28 1766.67 150.98 1800.00 149.60 C 1833.33 148.22 1866.67 146.47 1900.00 142.80 C 1933.33 139.14 1966.67 133.40 2000.00 127.59 C 2033.33 121.79 2066.67 116.31 2100.00 114.82 C 2133.33 113.32 2166.67 116.10 2200.00 122.39 C 2233.33 128.68 2266.67 138.11 2300.00 146.21 C 2333.33 154.30 2366.67 160.69 2400.00 163.74 L 2400 320 L 0 320 Z"
+              />
+            </svg>
+          </div>
+          <div class="ocean-layer ocean-layer-mid">
+            <svg viewBox="0 0 2400 320" preserveAspectRatio="none">
+              <path
+                class="ocean-wave-mid"
+                d="M 0 216.29 C 33.33 216.67 66.67 215.17 100.00 212.99 C 133.33 210.81 166.67 207.96 200.00 203.65 C 233.33 199.33 266.67 193.20 300.00 185.62 C 333.33 178.04 366.67 169.13 400.00 162.71 C 433.33 156.30 466.67 152.87 500.00 154.21 C 533.33 155.56 566.67 161.58 600.00 168.28 C 633.33 174.97 666.67 181.72 700.00 184.85 C 733.33 187.97 766.67 187.43 800.00 185.62 C 833.33 183.81 866.67 181.30 900.00 181.81 C 933.33 182.32 966.67 185.98 1000.00 191.45 C 1033.33 196.92 1066.67 203.74 1100.00 208.52 C 1133.33 213.30 1166.67 215.91 1200.00 216.29 C 1233.33 216.67 1266.67 215.17 1300.00 212.99 C 1333.33 210.81 1366.67 207.96 1400.00 203.65 C 1433.33 199.33 1466.67 193.20 1500.00 185.62 C 1533.33 178.04 1566.67 169.13 1600.00 162.71 C 1633.33 156.30 1666.67 152.87 1700.00 154.21 C 1733.33 155.56 1766.67 161.58 1800.00 168.28 C 1833.33 174.97 1866.67 181.72 1900.00 184.85 C 1933.33 187.97 1966.67 187.43 2000.00 185.62 C 2033.33 183.81 2066.67 181.30 2100.00 181.81 C 2133.33 182.32 2166.67 185.98 2200.00 191.45 C 2233.33 196.92 2266.67 203.74 2300.00 208.52 C 2333.33 213.30 2366.67 215.91 2400.00 216.29 L 2400 320 L 0 320 Z"
+              />
+              <path
+                class="ocean-wave-mid-line"
+                d="M 0 216.29 C 33.33 216.67 66.67 215.17 100.00 212.99 C 133.33 210.81 166.67 207.96 200.00 203.65 C 233.33 199.33 266.67 193.20 300.00 185.62 C 333.33 178.04 366.67 169.13 400.00 162.71 C 433.33 156.30 466.67 152.87 500.00 154.21 C 533.33 155.56 566.67 161.58 600.00 168.28 C 633.33 174.97 666.67 181.72 700.00 184.85 C 733.33 187.97 766.67 187.43 800.00 185.62 C 833.33 183.81 866.67 181.30 900.00 181.81 C 933.33 182.32 966.67 185.98 1000.00 191.45 C 1033.33 196.92 1066.67 203.74 1100.00 208.52 C 1133.33 213.30 1166.67 215.91 1200.00 216.29 C 1233.33 216.67 1266.67 215.17 1300.00 212.99 C 1333.33 210.81 1366.67 207.96 1400.00 203.65 C 1433.33 199.33 1466.67 193.20 1500.00 185.62 C 1533.33 178.04 1566.67 169.13 1600.00 162.71 C 1633.33 156.30 1666.67 152.87 1700.00 154.21 C 1733.33 155.56 1766.67 161.58 1800.00 168.28 C 1833.33 174.97 1866.67 181.72 1900.00 184.85 C 1933.33 187.97 1966.67 187.43 2000.00 185.62 C 2033.33 183.81 2066.67 181.30 2100.00 181.81 C 2133.33 182.32 2166.67 185.98 2200.00 191.45 C 2233.33 196.92 2266.67 203.74 2300.00 208.52 C 2333.33 213.30 2366.67 215.91 2400.00 216.29"
+              />
+            </svg>
+          </div>
+          <div class="ocean-layer ocean-layer-near">
+            <svg viewBox="0 0 2400 320" preserveAspectRatio="none">
+              <path
+                class="ocean-wave-near"
+                d="M 0 234.75 C 33.33 231.02 66.67 224.34 100.00 216.99 C 133.33 209.64 166.67 202.06 200.00 198.45 C 233.33 194.85 266.67 195.53 300.00 200.15 C 333.33 204.78 366.67 212.99 400.00 220.48 C 433.33 227.96 466.67 234.35 500.00 237.89 C 533.33 241.42 566.67 242.31 600.00 242.51 C 633.33 242.72 666.67 242.53 700.00 242.90 C 733.33 243.27 766.67 244.03 800.00 244.17 C 833.33 244.32 866.67 243.69 900.00 242.58 C 933.33 241.48 966.67 240.14 1000.00 239.63 C 1033.33 239.13 1066.67 239.56 1100.00 239.49 C 1133.33 239.42 1166.67 238.48 1200.00 234.75 C 1233.33 231.02 1266.67 224.34 1300.00 216.99 C 1333.33 209.64 1366.67 202.06 1400.00 198.45 C 1433.33 194.85 1466.67 195.53 1500.00 200.15 C 1533.33 204.78 1566.67 212.99 1600.00 220.48 C 1633.33 227.96 1666.67 234.35 1700.00 237.89 C 1733.33 241.42 1766.67 242.31 1800.00 242.51 C 1833.33 242.72 1866.67 242.53 1900.00 242.90 C 1933.33 243.27 1966.67 244.03 2000.00 244.17 C 2033.33 244.32 2066.67 243.69 2100.00 242.58 C 2133.33 241.48 2166.67 240.14 2200.00 239.63 C 2233.33 239.13 2266.67 239.56 2300.00 239.49 C 2333.33 239.42 2366.67 238.48 2400.00 234.75 L 2400 320 L 0 320 Z"
+              />
+              <path
+                class="ocean-wave-crest"
+                d="M 0 234.75 C 33.33 231.02 66.67 224.34 100.00 216.99 C 133.33 209.64 166.67 202.06 200.00 198.45 C 233.33 194.85 266.67 195.53 300.00 200.15 C 333.33 204.78 366.67 212.99 400.00 220.48 C 433.33 227.96 466.67 234.35 500.00 237.89 C 533.33 241.42 566.67 242.31 600.00 242.51 C 633.33 242.72 666.67 242.53 700.00 242.90 C 733.33 243.27 766.67 244.03 800.00 244.17 C 833.33 244.32 866.67 243.69 900.00 242.58 C 933.33 241.48 966.67 240.14 1000.00 239.63 C 1033.33 239.13 1066.67 239.56 1100.00 239.49 C 1133.33 239.42 1166.67 238.48 1200.00 234.75 C 1233.33 231.02 1266.67 224.34 1300.00 216.99 C 1333.33 209.64 1366.67 202.06 1400.00 198.45 C 1433.33 194.85 1466.67 195.53 1500.00 200.15 C 1533.33 204.78 1566.67 212.99 1600.00 220.48 C 1633.33 227.96 1666.67 234.35 1700.00 237.89 C 1733.33 241.42 1766.67 242.31 1800.00 242.51 C 1833.33 242.72 1866.67 242.53 1900.00 242.90 C 1933.33 243.27 1966.67 244.03 2000.00 244.17 C 2033.33 244.32 2066.67 243.69 2100.00 242.58 C 2133.33 241.48 2166.67 240.14 2200.00 239.63 C 2233.33 239.13 2266.67 239.56 2300.00 239.49 C 2333.33 239.42 2366.67 238.48 2400.00 234.75"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="last-content">
+          <span class="eyebrow">LAISSE LA SUITE T’EMPORTER</span>
+          <h2>
+            Ton prochain épisode.<br />
+            <span>Dans ta poche.</span>
+          </h2>
+          <a
+            class="button yellow"
+            href="https://github.com/jCVERSA/p/releases/latest/download/novay-universal-release.apk"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15V3" />
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+            Télécharger pour Android
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+          <p class="last-note">
+            <span>Gratuit</span>
+            <span aria-hidden="true">·</span>
+            <span>Android 7+</span>
+            <span aria-hidden="true">·</span>
+            <span>À ton rythme.</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <div class="footer-top">
+        <a href="#top" class="brand" aria-label="NoVaY — Retour en haut">
+          <svg class="brand-mark" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+            <path class="brand-mark-tile" d="M 72 20 H 184 A 52 52 0 0 1 236 72 V 184 A 52 52 0 0 1 184 236 H 72 A 52 52 0 0 1 20 184 V 72 A 52 52 0 0 1 72 20 Z" />
+            <path class="brand-mark-n" d="M 66 64 H 92 V 176 L 66 191 Z M 104 64 H 126 L 154 128 V 192 H 132 L 104 128 Z M 164 79 L 190 64 V 192 H 164 Z" />
+          </svg>
+          <span>NoVaY<span class="brand-dot">.</span></span>
+        </a>
+        <p class="footer-tagline">
+          <svg class="footer-hanko" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M 155.95 23.68 A 108 108 0 0 1 221.53 182 L 212.87 177 A 98 98 0 0 0 153.36 33.34 Z" />
+            <path d="M 100.05 232.32 A 108 108 0 0 1 34.47 74 L 43.13 79 A 98 98 0 0 0 102.64 222.66 Z" />
+            <path d="M 64 64 H 88 V 178 L 64 192 Z" />
+            <path d="M 168 78 L 192 64 V 192 H 168 Z" />
+            <path d="M 98 64 H 120 L 158 148 V 192 H 136 L 98 108 Z" />
+          </svg>
+          <span>Des histoires à emporter.</span>
+        </p>
+        <a class="footer-github" href="https://github.com/JCVERSA/p" target="_blank" rel="noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+          Le projet sur GitHub
+          <span class="sr-only">(nouvel onglet)</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <div
+          class="footer-credits"
+          data-footer-credits
+          aria-label="Contributeurs et remerciements"
+        >
+          <a
+            class="footer-credits-signature"
+            href="https://github.com/JCVERSA"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="footer-credits-by">Créé par</span>
+            <strong class="footer-credits-author">JCVERSA</strong>
+            <span class="sr-only"> (nouvel onglet)</span>
+          </a>
+
+          <span class="footer-credits-sep" aria-hidden="true"></span>
+
+          <div
+            class="footer-credits-viewport"
+            data-credits-viewport
+            tabindex="0"
+            role="region"
+            aria-roledescription="carrousel"
+            aria-label="Contributeurs et remerciements du projet NoVaY"
+          >
+            <div class="footer-credits-track" data-credits-track>
+              <div class="footer-credits-group" data-credits-group="primary">
+                <a
+                  class="footer-credit-item is-creator"
+                  href="https://github.com/JCVERSA"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <svg class="footer-credit-mark" width="15" height="15" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                    <path fill="currentColor" d="M 64 64 H 88 V 178 L 64 192 Z M 168 78 L 192 64 V 192 H 168 Z M 98 64 H 120 L 158 148 V 192 H 136 L 98 108 Z" />
+                  </svg>
+                  <strong class="footer-credit-name">JCVERSA</strong>
+                  <span class="footer-credit-slash" aria-hidden="true">/</span>
+                  <span class="footer-credit-role">Créateur</span>
+                  <span class="sr-only"> (nouvel onglet)</span>
+                </a>
+
+                <span class="footer-credit-interpunct" aria-hidden="true">・</span>
+
+                <a
+                  class="footer-credit-item"
+                  href="https://github.com/JCVERSA/p"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <svg class="footer-credit-mark" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                  </svg>
+                  <strong class="footer-credit-name">GitHub</strong>
+                  <span class="footer-credit-slash" aria-hidden="true">/</span>
+                  <span class="footer-credit-role">Dépôt &amp; releases</span>
+                  <span class="sr-only"> (nouvel onglet)</span>
+                </a>
+
+                <span class="footer-credit-interpunct" aria-hidden="true">・</span>
+
+                <a
+                  class="footer-credit-item"
+                  href="https://about.google"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <svg class="footer-credit-mark" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.5ZM12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10 10 0 0 0 12 22ZM6.29 13.74A5.99 5.99 0 0 1 5.97 12c0-.61.11-1.2.32-1.74V7.62H2.88A10 10 0 0 0 2 12c0 1.61.39 3.14 1.08 4.38l3.21-2.64ZM12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.76 2 12 2A10 10 0 0 0 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05Z" />
+                  </svg>
+                  <strong class="footer-credit-name">Google</strong>
+                  <span class="footer-credit-slash" aria-hidden="true">/</span>
+                  <span class="footer-credit-role">Material 3 &amp; Android</span>
+                  <span class="sr-only"> (nouvel onglet)</span>
+                </a>
+
+                <span class="footer-credit-interpunct" aria-hidden="true">・</span>
+
+                <a
+                  class="footer-credit-item"
+                  href="https://www.cloudflare.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <svg class="footer-credit-mark" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.95 16.5H6.15a3.65 3.65 0 0 1-.46-7.27 4.95 4.95 0 0 1 9.57-1.2 3.3 3.3 0 0 1 4.1 3.12c0 .23-.02.45-.07.67a2.65 2.65 0 0 1-.34 5.18h-2Zm2.8-6.48.87-.24.22.74-.89.25-.2-.75Zm-1.02-1.89.68-.61.51.57-.68.61-.51-.57Z" />
+                  </svg>
+                  <strong class="footer-credit-name">Cloudflare</strong>
+                  <span class="footer-credit-slash" aria-hidden="true">/</span>
+                  <span class="footer-credit-role">Réseau Edge</span>
+                  <span class="sr-only"> (nouvel onglet)</span>
+                </a>
+
+                <span class="footer-credit-interpunct" aria-hidden="true">・</span>
+
+                <a
+                  class="footer-credit-item"
+                  href="https://claude.ai/code"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <svg class="footer-credit-mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" />
+                  </svg>
+                  <strong class="footer-credit-name">Claude Code</strong>
+                  <span class="footer-credit-slash" aria-hidden="true">/</span>
+                  <span class="footer-credit-role">Remerciement</span>
+                  <span class="sr-only"> (nouvel onglet)</span>
+                </a>
+
+                <span class="footer-credit-interpunct" aria-hidden="true">・</span>
+
+                <a
+                  class="footer-credit-item"
+                  href="https://openai.com/codex"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <svg class="footer-credit-mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="8 9 5 12 8 15" />
+                    <polyline points="16 9 19 12 16 15" />
+                    <line x1="13.5" y1="7" x2="10.5" y2="17" />
+                  </svg>
+                  <strong class="footer-credit-name">CODEX</strong>
+                  <span class="footer-credit-slash" aria-hidden="true">/</span>
+                  <span class="footer-credit-role">Remerciement</span>
+                  <span class="sr-only"> (nouvel onglet)</span>
+                </a>
+
+                <span class="footer-credit-interpunct" aria-hidden="true">・</span>
+              </div>
+
+              <div class="footer-credits-group" data-credits-group="clone" aria-hidden="true">
+                <a class="footer-credit-item is-creator" href="https://github.com/JCVERSA" target="_blank" rel="noreferrer" tabindex="-1">
+                  <svg class="footer-credit-mark" width="15" height="15" viewBox="0 0 256 256" fill="none">
+                    <path fill="currentColor" d="M 64 64 H 88 V 178 L 64 192 Z M 168 78 L 192 64 V 192 H 168 Z M 98 64 H 120 L 158 148 V 192 H 136 L 98 108 Z" />
+                  </svg>
+                  <strong class="footer-credit-name">JCVERSA</strong>
+                  <span class="footer-credit-slash">/</span>
+                  <span class="footer-credit-role">Créateur</span>
+                </a>
+                <span class="footer-credit-interpunct">・</span>
+
+                <a class="footer-credit-item" href="https://github.com/JCVERSA/p" target="_blank" rel="noreferrer" tabindex="-1">
+                  <svg class="footer-credit-mark" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                  </svg>
+                  <strong class="footer-credit-name">GitHub</strong>
+                  <span class="footer-credit-slash">/</span>
+                  <span class="footer-credit-role">Dépôt &amp; releases</span>
+                </a>
+                <span class="footer-credit-interpunct">・</span>
+
+                <a class="footer-credit-item" href="https://about.google" target="_blank" rel="noreferrer" tabindex="-1">
+                  <svg class="footer-credit-mark" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21.8 12.23c0-.72-.06-1.41-.18-2.08H12v3.94h5.5a4.7 4.7 0 0 1-2.04 3.08v2.56h3.3c1.93-1.78 3.04-4.4 3.04-7.5ZM12 22c2.76 0 5.07-.91 6.76-2.47l-3.3-2.56c-.91.61-2.08.98-3.46.98-2.66 0-4.91-1.8-5.71-4.21H2.88v2.64A10 10 0 0 0 12 22ZM6.29 13.74A5.99 5.99 0 0 1 5.97 12c0-.61.11-1.2.32-1.74V7.62H2.88A10 10 0 0 0 2 12c0 1.61.39 3.14 1.08 4.38l3.21-2.64ZM12 6.05c1.5 0 2.85.52 3.91 1.53l2.93-2.93C17.06 2.99 14.76 2 12 2A10 10 0 0 0 2.88 7.62l3.41 2.64C7.09 7.85 9.34 6.05 12 6.05Z" />
+                  </svg>
+                  <strong class="footer-credit-name">Google</strong>
+                  <span class="footer-credit-slash">/</span>
+                  <span class="footer-credit-role">Material 3 &amp; Android</span>
+                </a>
+                <span class="footer-credit-interpunct">・</span>
+
+                <a class="footer-credit-item" href="https://www.cloudflare.com" target="_blank" rel="noreferrer" tabindex="-1">
+                  <svg class="footer-credit-mark" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16.95 16.5H6.15a3.65 3.65 0 0 1-.46-7.27 4.95 4.95 0 0 1 9.57-1.2 3.3 3.3 0 0 1 4.1 3.12c0 .23-.02.45-.07.67a2.65 2.65 0 0 1-.34 5.18h-2Zm2.8-6.48.87-.24.22.74-.89.25-.2-.75Zm-1.02-1.89.68-.61.51.57-.68.61-.51-.57Z" />
+                  </svg>
+                  <strong class="footer-credit-name">Cloudflare</strong>
+                  <span class="footer-credit-slash">/</span>
+                  <span class="footer-credit-role">Réseau Edge</span>
+                </a>
+                <span class="footer-credit-interpunct">・</span>
+
+                <a class="footer-credit-item" href="https://claude.ai/code" target="_blank" rel="noreferrer" tabindex="-1">
+                  <svg class="footer-credit-mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" />
+                  </svg>
+                  <strong class="footer-credit-name">Claude Code</strong>
+                  <span class="footer-credit-slash">/</span>
+                  <span class="footer-credit-role">Remerciement</span>
+                </a>
+                <span class="footer-credit-interpunct">・</span>
+
+                <a class="footer-credit-item" href="https://openai.com/codex" target="_blank" rel="noreferrer" tabindex="-1">
+                  <svg class="footer-credit-mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="8 9 5 12 8 15" />
+                    <polyline points="16 9 19 12 16 15" />
+                    <line x1="13.5" y1="7" x2="10.5" y2="17" />
+                  </svg>
+                  <strong class="footer-credit-name">CODEX</strong>
+                  <span class="footer-credit-slash">/</span>
+                  <span class="footer-credit-role">Remerciement</span>
+                </a>
+                <span class="footer-credit-interpunct">・</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-credits-controls" role="group" aria-label="Contrôles du générique">
+            <button
+              type="button"
+              class="footer-credits-btn"
+              data-credits-prev
+              aria-label="Contributeur précédent"
+              title="Précédent"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="footer-credits-btn footer-credits-toggle"
+              data-credits-toggle
+              aria-label="Mettre en pause le défilement"
+              aria-pressed="false"
+              title="Pause / Lecture"
+            >
+              <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.8a1 1 0 0 1 1.52-.85l11 7.2a1 1 0 0 1 0 1.7l-11 7.2A1 1 0 0 1 7 19.2V4.8Z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="footer-credits-btn"
+              data-credits-next
+              aria-label="Contributeur suivant"
+              title="Suivant"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-bottom-legal">
+          <span>© 2026 NoVaY</span>
+          <span>Utilise les contenus dans le respect des droits de leurs créateurs.</span>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      class="novay-mascot-stage"
+      id="novay-mascot-stage"
+      data-testid="novay-mascot"
+      aria-live="off"
+    ></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
